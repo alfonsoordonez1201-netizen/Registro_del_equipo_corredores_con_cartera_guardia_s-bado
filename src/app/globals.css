@@ -2,10 +2,12 @@
 
 /* The project's design tokens (colours, radius): see _system-docs/design.md. */
 @theme {
-  --color-brand: oklch(0.42 0.13 28);
-  --color-accent: oklch(0.75 0.15 70);
-  --color-paper: #f7f2e8;
-  --color-ink: #1d1a17;
+  --color-brand: #1e4e5f;
+  --color-accent: #e1a730;
+  --color-paper: #f6f7f4;
+  --color-ink: #2c3437;
+  --color-mist: #8fb3bf;
+  --color-alert: #c8453c;
 }
 
 /*
@@ -17,3 +19,5 @@
   --font-sans: var(--font-body, ui-sans-serif), system-ui, sans-serif;
   --font-display: var(--font-heading, var(--font-body, ui-sans-serif)), system-ui, sans-serif;
 }
+
+.font-display { font-weight: 700; letter-spacing: -0.01em; }

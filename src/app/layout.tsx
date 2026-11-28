@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-import { Fraunces, Inter } from 'next/font/google';
+import { Montserrat, Inter } from 'next/font/google';
 
 import { Shell } from '@/components/registro/shell';
 import { DevBanner } from '@/components/dev-banner';
@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // Fonts (design.md §1): `const heading = <Face>({ subsets: ['latin'], variable: '--font-heading' })` from
 // `next/font/google` (and `--font-body`), then both `.variable` classes in the <html> className below.
-const display = Fraunces({ subsets: ['latin'], variable: '--font-heading' });
+const display = Montserrat({ subsets: ['latin'], variable: '--font-heading' });
 const body = Inter({ subsets: ['latin'], variable: '--font-body' });
 const fonts = `${display.variable} ${body.variable}`;
 

@@ -2,18 +2,18 @@
 
 import { useEffect, type ReactNode } from 'react';
 
-export const btn = 'inline-flex min-h-10 items-center justify-center rounded-sm border border-ink px-3.5 text-sm font-medium text-ink transition hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:border-stone-300 disabled:bg-transparent disabled:text-stone-400';
+export const btn = 'inline-flex min-h-10 items-center justify-center rounded-sm border border-ink px-3.5 text-sm font-medium text-ink transition hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:border-ink/15 disabled:bg-transparent disabled:text-ink/40';
 export const btnPri = 'inline-flex min-h-10 items-center justify-center rounded-sm bg-brand px-4 text-sm font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40';
-export const btnPeligro = 'inline-flex min-h-10 items-center justify-center rounded-sm border border-red-800 px-3.5 text-sm font-medium text-red-800 transition hover:bg-red-800 hover:text-white';
-export const campo = 'mt-1 block min-h-10 w-full rounded-sm border border-stone-400 bg-white px-3 text-sm text-ink focus:border-ink focus:outline-none';
+export const btnPeligro = 'inline-flex min-h-10 items-center justify-center rounded-sm border border-alert px-3.5 text-sm font-medium text-alert transition hover:bg-alert hover:text-white';
+export const campo = 'mt-1 block min-h-10 w-full rounded-sm border border-ink/30 bg-white px-3 text-sm text-ink focus:border-ink focus:outline-none';
 
 export function Pagina({ titulo, bajada, children, acciones }: { titulo: string; bajada?: string; children: ReactNode; acciones?: ReactNode }) {
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-ink pb-5">
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-brand pb-5">
         <div>
-          <h1 className="font-display text-4xl leading-none tracking-tight sm:text-5xl">{titulo}</h1>
-          {bajada ? <p className="mt-3 max-w-xl text-stone-600">{bajada}</p> : null}
+          <h1 className="font-display text-3xl leading-none tracking-tight text-brand sm:text-4xl">{titulo}</h1>
+          {bajada ? <p className="mt-3 max-w-xl text-ink/70">{bajada}</p> : null}
         </div>
         {acciones}
       </header>
@@ -27,8 +27,8 @@ export function Campo({ etiqueta, error, children, ayuda }: { etiqueta: string; 
     <label className="block text-sm font-medium">
       {etiqueta}
       {children}
-      {ayuda && !error ? <span className="mt-1 block text-xs font-normal text-stone-500">{ayuda}</span> : null}
-      {error ? <span className="mt-1 block text-xs font-normal text-red-700" role="alert">{error}</span> : null}
+      {ayuda && !error ? <span className="mt-1 block text-xs font-normal text-ink/60">{ayuda}</span> : null}
+      {error ? <span className="mt-1 block text-xs font-normal text-alert" role="alert">{error}</span> : null}
     </label>
   );
 }
@@ -49,9 +49,9 @@ export function Modal({ titulo, onClose, children }: { titulo: string; onClose: 
   );
 }
 
-export function Alerta({ children, tono = 'error' }: { children: ReactNode; tono?: 'error' | 'aviso' }) {
+export function Alerta({ children, tono = 'error' }: { children: ReactNode; tono?: 'error' | 'aviso' | 'vence' }) {
   return (
-    <p className={`rounded-sm border px-3 py-2 text-sm ${tono === 'error' ? 'border-red-300 bg-red-50 text-red-800' : 'border-amber-300 bg-amber-50 text-amber-900'}`} role="alert">
+    <p className={`rounded-sm border px-3 py-2 text-sm ${tono === 'error' ? 'border-alert/40 bg-alert/10 text-alert' : tono === 'vence' ? 'border-accent bg-accent/25 text-ink' : 'border-mist bg-mist/20 text-ink'}`} role="alert">
       {children}
     </p>
   );
