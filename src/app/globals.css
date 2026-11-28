@@ -2,8 +2,10 @@
 
 /* The project's design tokens (colours, radius): see _system-docs/design.md. */
 @theme {
-  --color-brand: oklch(0.55 0.2 260);
+  --color-brand: oklch(0.42 0.13 28);
   --color-accent: oklch(0.75 0.15 70);
+  --color-paper: #f7f2e8;
+  --color-ink: #1d1a17;
 }
 
 /*
