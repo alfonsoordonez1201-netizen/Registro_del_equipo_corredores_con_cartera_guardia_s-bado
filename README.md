@@ -65,11 +65,11 @@ Después de cambiar algo, corré las pruebas y volvé a publicar.
 Cada propiedad tiene un id y pertenece a una sola cartera. Si una asignación o transferencia de varias propiedades se aplicara a medias, una propiedad podría quedar en dos carteras o en ninguna, y la cartera pasaría el cupo sin que nadie lo note. Por eso el motor valida todo antes de tocar nada: que cada id exista, que no esté en otra cartera, que el destino esté activo y que entren dentro del cupo. Si algo falla, se rechaza el lote entero con el motivo y no se registra ningún evento. Si todo está bien, se aplica todo junto y deja un solo comando con sus eventos. En una transferencia el destino se valida antes de liberar el origen.
 
 ## Ejemplo de conciliación manual de un caso completo
-Caso: se transfiere la propiedad `P-104` de Daniela a Mateo.
-1. En **Equipo** anotá la cartera antes: Daniela 7, Mateo 5.
-2. Transferí `P-104`. Resultado esperado: Daniela 6, Mateo 6.
-3. En **Historial** filtrá por `P-104`: debe haber un evento de liberación (Daniela, versión +1) y uno de asignación (Mateo, versión +1) del mismo comando.
-4. En **Control → Conciliación** la cartera base más los eventos debe dar la cartera actual de cada uno, sin diferencias. Si aparece una diferencia, se muestra (no se oculta): revisá los eventos de ese registro y corregí con un evento vinculado como Revisor.
+Caso: se transfiere una propiedad (con su id) de un corredor A a un corredor B, ambos activos y con cupo libre en B.
+1. En **Equipo** anotá la cartera antes: A tiene n, B tiene m.
+2. Transferí la propiedad. Resultado esperado: A tiene n-1, B tiene m+1.
+3. En **Historial** filtrá por el id de la propiedad: debe haber un evento de liberación (A, versión +1) y uno de asignación (B, versión +1) del mismo comando.
+4. En **Control → Conciliación**, la cartera base más los eventos debe dar la cartera actual de A y de B, sin diferencias. Si aparece una, se muestra (no se oculta): revisá los eventos de ese registro y corregí con un evento vinculado como Revisor.
 5. Descargá el CSV y confirmá que las asignadas coinciden con lo visto en pantalla.
 
 ## Pruebas
